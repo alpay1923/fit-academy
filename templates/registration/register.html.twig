@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <div class="max-w-4xl mx-auto bg-base-200 flex-wrap justify-items-center m-5 p-5">
+    <h1 class="text-3xl font-light w-[50%] pb-4 text-center">S'inscrire</h1>
+    <div class="w-[50%] register">
+    {{ form_errors(registrationForm) }}
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.firstName) }}
+        {{ form_row(registrationForm.lastName) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.imageFile) }}
+        {{ form_row(registrationForm.plainPassword) }}
+        {{ form_row(registrationForm.agreeTerms) }}
+        <button type="submit" class="btn btn-primary mt-4 w-[20rem]">S'enregistrer</button>
+    {{ form_end(registrationForm) }}
+    </div>
+    </div>
+{% endblock %}

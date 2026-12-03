@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}Formation{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-7xl py-12 sm:px-6 lg:px-8">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} mb-4">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl pb-7">{{ course.name }}</h2>
+
+        {% if average %}
+            <p class="mb-4 text-base-content/70">
+                Note globale :
+                {% for i in 1..5 %}
+                    {% if i <= average|round %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+                ({{ average }}/5)
+            </p>
+        {% endif %}
+
+        <div role="tablist" class="tabs tabs-lift">
+            <input type="radio" name="course_tabs" class="tab" aria-label="Profile" checked>
+            <div class="tab-content bg-base-100 border-base-300 p-6">
+                <article class="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-base-300">
+                    <figure class="relative overflow-hidden">
+                        <img
+                            src="{{ asset('images/courses/'~course.image) }}"
+                            alt="illustration de {{ course.name }}"
+                            class="h-[400px] w-full object-cover">
+                        <span class="badge badge-primary absolute left-4 top-4 text-white">
+                {{ course.category.name|upper }}
+                    </span>
+                    </figure>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-base-content/50">
+                            <span class="tooltip" data-tip="{{ course.level.prerequisite }}">
+                                {{ ux_icon('lucide:gauge', {class: 'h-4 w-4'}) }}
+                                <span class="font-bold ml-1" title="{{ course.level.prerequisite }}">
+                                    {{ course.level.name }}
+                                </span>
+                            </span>
+                            {{ ux_icon('lucide:calendar', {class: 'h-4 w-4 ml-4'}) }}
+                            <time datetime="{{ course.createdAt|date('Y-m-d') }}">
+                                {{ course.createdAt|date('d/m/Y') }}
+                            </time>
+                        </div>
+                        <h2 class="mt-3 text-3xl font-[400] tracking-tight">
+                            {{ course.name|capitalize }}
+                        </h2>
+                        <p class="mt-2 text-2xl font-semibold text-primary">
+                            {{ course.price|number_format(2, ',', ' ') }} €
+                        </p>
+                        <h3 class="mt-3 text-2xl font-[300] tracking-tight">
+                            {{ course.user.firstName }} {{ course.user.lastName }}
+                        </h3>
+                    </div>
+                </article>
+            </div>
+
+            <input type="radio" name="course_tabs" class="tab" aria-label="Détail">
+            <div class="tab-content bg-base-100 border-base-300 p-6">
+                <p class="leading-relaxed text-base-content/70 whitespace-pre-line">
+                    {{ course.content }}
+                </p>
+                {% if course.program %}
+                    <div class="mt-6">
+                        <a
+                            href="{{ asset('files/programs/' ~ course.program) }}"
+                            class="btn btn-primary btn-sm text-white"
+                            target="_blank">
+                            Télécharger le programme PDF
+                            {{ ux_icon('lucide:download', {class: 'h-4 w-4'}) }}
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires">
+            <div class="tab-content bg-base-100 border-base-300 p-6">
+                <div class="space-y-4 mb-8">
+                    {% for comment in comments %}
+                        <div class="rounded-xl bg-base-200 p-4">
+                            <div class="flex items-center gap-2 text-sm text-base-content/50 mb-2">
+                                <span class="font-bold text-base-content">{{ comment.user.firstName }} {{ comment.user.lastName }}</span>
+                                <span>
+                                    {% for i in 1..5 %}
+                                        {% if i <= comment.rating %}★{% else %}☆{% endif %}
+                                    {% endfor %}
+                                </span>
+                                <time datetime="{{ comment.createdAt|date('Y-m-d') }}">{{ comment.createdAt|date('d/m/Y') }}</time>
+                            </div>
+                            <p>{{ comment.content }}</p>
+                        </div>
+                    {% else %}
+                        <p class="text-base-content/60">Aucun commentaire pour le moment.</p>
+                    {% endfor %}
+                </div>
+
+                {% if app.user %}
+                    {% if userComment and not userComment.isDisabled %}
+                        <p class="text-base-content/60">Vous avez déjà commenté cette formation.</p>
+                    {% else %}
+                        {% if userComment and userComment.isDisabled %}
+                            <div class="alert alert-warning mb-4">
+                                Votre commentaire a été désactivé. Merci de reformuler son contenu.
+                            </div>
+                        {% endif %}
+                        <h3 class="text-xl font-light mb-4">Poster un commentaire</h3>
+                        <div class="admin">
+                            {{ form_start(form) }}
+                            {{ form_widget(form) }}
+                            <button type="submit" class="btn btn-primary mt-4">Envoyer</button>
+                            {{ form_end(form) }}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <p class="text-base-content/60">
+                        <a href="{{ path('app_login') }}" class="link link-primary">Connectez-vous</a> pour poster un commentaire.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <a
+                href="{{ path('app_courses') }}"
+                class="btn btn-primary btn-sm text-white">
+                Retour aux formations
+                {{ ux_icon('lucide:arrow-right', {class: 'h-4 w-4'}) }}
+            </a>
+        </div>
+    </section>
+{% endblock %}

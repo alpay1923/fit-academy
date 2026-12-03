@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}Home{% endblock %}
+
+{% block body %}
+       {% for label, messages in app.flashes %}
+           {% for message in messages %}
+               <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+                   <div class="alert alert-{{ label }}">
+                       <span>{{ message }}</span>
+                   </div>
+               </div>
+           {% endfor %}
+       {% endfor %}
+       <section class="bg-base-200">
+           <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+               <div class="flex flex-col-reverse items-center gap-10 lg:flex-row lg:gap-14">
+                   <div class="w-full max-w-xl lg:w-1/2">
+                       <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+                           Fit Academy · Bruxelles
+                       </p>
+                       <h1 class="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+                           Entraînez-vous
+                           <span class="text-primary">avec méthode</span>
+                       </h1>
+                       <p class="mt-5 text-lg leading-relaxed text-base-content/70">
+                           Musculation, cardio, nutrition et mobilité :
+                           des formations en ligne adaptées à votre niveau.
+                       </p>
+
+                       <div class="mt-5 flex flex-wrap gap-2">
+                           <span class="badge badge-primary text-white">Musculation</span>
+                           <span class="badge badge-primary text-white">Cardio</span>
+                           <span class="badge badge-primary text-white">Nutrition</span>
+                           <span class="badge badge-primary text-white">Mobilité</span>
+                       </div>
+
+                       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                           <a href="{{ path('app_courses') }}" class="btn btn-primary btn-lg text-white">
+                               {{ ux_icon('lucide:dumbbell', {class: 'size-5'}) }}
+                               Voir les formations
+                           </a>
+                           <a href="{{ path('app_news') }}" class="btn btn-ghost btn-lg">
+                               Actualités
+                           </a>
+                       </div>
+                   </div>
+
+                   <div class="w-full lg:w-1/2">
+                       <img
+                           src="{{ asset('images/hero01.jpg') }}"
+                           alt="Musculation et fitness"
+                           class="h-64 w-full rounded-2xl object-cover shadow-xl sm:h-80 lg:h-[28rem]">
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+       <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl pb-7">Nos dernières formations</h2>
+       <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+           {% for course in courses %}
+           <article class="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-base-300 transition hover:-translate-y-1 hover:shadow-xl">
+               <figure class="relative overflow-hidden">
+                   <img
+                       src="{{ asset('images/courses/' ~ course.image) }}"
+                       alt="Illustration de la formation {{ course.name }}"
+                       class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+                   <span class="badge badge-primary absolute left-4 top-4 text-white">
+                {{ course.category.name|upper }}
+                    </span>
+               </figure>
+               <div class="p-6">
+                   <div class="flex items-center gap-2 text-sm text-base-content/50">
+                        {{ ux_icon('lucide:gauge', {class: 'h-4 w-4' }) }}
+                       <span class="font-bold">
+                            {{ course.level.name }}
+                       </span>
+                        {{ ux_icon('lucide:calendar', {class: 'h-4 w-4 ml-4'}) }}
+                        <time datetime="{{ course.createdAt|date('Y-m-d') }}">
+                           {{ course.createdAt|date('d/m/Y') }}
+                        </time>
+                   </div>
+                   <h2 class="mt-3 font-display text-xl font-semibold tracking-tight">
+                       {{ course.name|capitalize }}
+                   </h2>
+                   <p class="mt-2 text-lg font-semibold text-primary">
+                       {{ course.price|number_format(2, ',', ' ') }} €
+                   </p>
+                   <p class="mt-3 leading-relaxed text-base-content/70 line-clamp-3">
+                       {{ course.content }}
+                   </p>
+                   <div class="mt-6">
+                       <a
+                           href="{{ path('app_course', {slug:course.slug}) }}"
+                           class="btn btn-primary btn-sm text-white">
+                           Voir la formation
+                           {{ ux_icon('lucide:arrow-right', {class: 'h-4 w-4'}) }}
+                       </a>
+                   </div>
+               </div>
+           </article>
+           {% else %}
+               <p class="text-base-content/60 col-span-full">Aucune formation pour le moment.</p>
+           {% endfor %}
+       </div>
+   </section>
+
+       <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+       <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl pb-7">Nos dernières actualités</h2>
+       <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+           {% for item in news %}
+           <article class="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-base-300 transition hover:-translate-y-1 hover:shadow-xl">
+               <figure class="relative overflow-hidden">
+                   <img
+                       src="{{ asset('images/news/' ~ item.image) }}"
+                       alt="Illustration de l'actualité {{ item.name }}"
+                       class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+               </figure>
+               <div class="p-6">
+                   <div class="flex items-center gap-2 text-sm text-base-content/50">
+                        {{ ux_icon('lucide:calendar', {class: 'h-4 w-4'}) }}
+                        <time datetime="{{ item.createdAt|date('Y-m-d') }}">
+                           {{ item.createdAt|date('d/m/Y') }}
+                        </time>
+                   </div>
+                   <h2 class="mt-3 font-display text-xl font-semibold tracking-tight">
+                       {{ item.name|capitalize }}
+                   </h2>
+                   <p class="mt-3 leading-relaxed text-base-content/70 line-clamp-3">
+                       {{ item.content }}
+                   </p>
+               </div>
+           </article>
+           {% else %}
+               <p class="text-base-content/60 col-span-full">Aucune actualité pour le moment.</p>
+           {% endfor %}
+       </div>
+   </section>
+
+{% endblock %}

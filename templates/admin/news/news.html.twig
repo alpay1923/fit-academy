@@ -1,0 +1,72 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent()}}actualités{% endblock %}
+
+{% block body %}
+    {% include "admin/partials/navbar.html.twig" %}
+    <div class="container mx-auto px-4 py-8">
+        {% include 'admin/partials/flash.html.twig' %}
+        <div class="flex justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-3xl font-light">Administration des actualités</h1>
+                <p class="text-base-content/60 mt-1">
+                    Gérez vos actualités.
+                </p>
+            </div>
+            <a href="{{ path('app_admin_newnews') }}" class="btn btn-primary">
+                {{ ux_icon('material-symbols-light:add', { class: 'w-6 h-6' }) }}Nouvelle actualité
+            </a>
+        </div>
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body p-0">
+                    <table class="table table-zebra">
+                        <thead>
+                        <tr>
+                            <th>{{ knp_pagination_sortable(news, 'Titre ↑↓', 'n.name') }}</th>
+                            <th>{{ knp_pagination_sortable(news, 'Auteur ↑↓', 'u.lastName') }}</th>
+                            <th>{{ knp_pagination_sortable(news, 'Date ↑↓', 'n.createdAt') }}</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in news %}
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                            <div class="avatar">
+                                                <div class="rounded-full w-12 h-12">
+                                                    <img src="{{ asset('images/news/' ~ item.image) }}" alt="{{ item.name }}">
+                                                </div>
+                                            </div>
+                                        <div>
+                                            <div class="font-light">
+                                                {{ item.name|capitalize }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    {{ item.user.firstName }} {{ item.user.lastName }}
+                                </td>
+                                <td>
+                                    <div class="text-sm">
+                                        {{ item.createdAt|date('d/m/Y') }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-center gap-2">
+                                        <a href="{{ path('app_admin_editnews', {id: item.id}) }}" class="btn btn-sm btn-info btn-outline">Modifier</a>
+                                        <a href="{{ path('app_admin_news_delete', {id: item.id}) }}" class="btn btn-sm btn-error btn-outline">Supprimer</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="flex justify-center mt-6">
+                         {{ knp_pagination_render(news) }}    
+                    </div>
+                </div>
+            </div>
+        </div>
+  {% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}Profil{% endblock %}
+
+{% block body %}
+<section class="mx-auto max-w-3xl py-12 sm:px-6 lg:px-8">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} mb-4">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    <h2 class="text-3xl font-light tracking-tight sm:text-4xl pb-7">Mon profil</h2>
+
+    <div class="rounded-2xl bg-base-100 p-6 shadow-sm ring-1 ring-base-300">
+        <div class="flex items-center gap-4 mb-6">
+            <img src="{{ asset('images/avatar/' ~ user.imageName) }}" alt="" class="w-20 h-20 rounded-full">
+            <div>
+                <h3 class="text-2xl font-light">{{ user.firstName }} {{ user.lastName }}</h3>
+                <p class="text-base-content/60">{{ user.email }}</p>
+            </div>
+        </div>
+
+        <ul class="space-y-2 text-base-content/70 mb-6">
+            <li>Inscrit le : {{ user.createdAt|date('d/m/Y') }}</li>
+            <li>Dernière mise à jour : {{ user.updatedAt|date('d/m/Y') }}</li>
+        </ul>
+
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ path('app_profile_edit') }}" class="btn btn-primary btn-sm text-white">Modifier le profil</a>
+            <a href="{{ path('app_profile_password') }}" class="btn btn-outline btn-sm">Changer le mot de passe</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

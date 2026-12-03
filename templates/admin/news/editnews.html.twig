@@ -1,0 +1,20 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent() }}Edit News{% endblock %}
+
+{% block body %}
+    <section class="max-w-3xl mx-auto px-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between my-10">
+            <h1 class="text-3xl font-light">Modifier une actualité</h1>
+            <a href="{{ path('app_admin_news') }}" class="btn btn-ghost btn-sm">← Retour aux actualités</a>
+        </div>
+        <div class="admin rounded-xl bg-base-100 p-6 shadow-sm ring-1 ring-base-300">
+            {{ form_start(form) }}
+                {{ form_row(form.name) }}
+                {{ form_row(form.content) }}
+                {{ form_row(form.imageFile) }}
+                <input type="submit" value="Modifier l'actualité" class="btn btn-primary text-white mt-6 w-full sm:w-[20rem]">
+            {{ form_end(form) }}
+        </div>
+    </section>
+{% endblock %}

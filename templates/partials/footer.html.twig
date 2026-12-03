@@ -1,0 +1,167 @@
+{% block footer %}
+
+    <footer class="border-t border-base-300 bg-base-200">
+
+        <div class="mx-auto w-full lg:max-w-[80%] sm:max-[90%] px-4 py-8 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-around">
+                <div class="max-w-sm">
+                    <a
+                        href="{{ path('app_home') }}"
+                        class="font-display text-2xl font-extrabold tracking-tight text-base-content">
+                        Fit<span class="font-semibold text-primary">Academy</span>
+                    </a>
+
+                    <p class="mt-4 text-sm leading-6 text-base-content/60">
+                        Formations en ligne autour de la musculation, du fitness,
+                        de la nutrition et du planning d'entraînement.
+                    </p>
+
+                    <div class="mt-6 flex items-center gap-2">
+
+                        <a
+                            href="#">
+                            {{ ux_icon('simple-icons:git', {class: 'size-7 text-base-content/50 transition hover:text-primary'}) }}
+                        </a>
+
+                        <a
+                            href="#">
+                            {{ ux_icon('simple-icons:facebook', {class: 'size-7 text-base-content/50 transition hover:text-primary'}) }}
+                        </a>
+
+                        <a
+                            href="#">
+                            {{ ux_icon('simple-icons:x', {class: 'size-7 text-base-content/50 transition hover:text-primary'}) }}
+                        </a>
+
+                        <a
+                            href="#">
+                            {{ ux_icon('simple-icons:tiktok', {class: 'size-7 text-base-content/50 transition hover:text-primary'}) }}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-12 sm:gap-20">
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Navigation
+                        </h3>
+
+                        <ul class="mt-4 space-y-3 text-sm text-base-content/60">
+                            <li>
+                                <a
+                                    href="{{ path('app_home') }}"
+                                    class="transition hover:text-primary">                              
+                                    Home
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="{{ path('app_courses') }}"
+                                    class="transition hover:text-primary">
+                                    Courses
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="{{ path('app_news') }}"
+                                    class="transition hover:text-primary">
+                                    News
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="{{ path('app_contact') }}"
+                                    class="transition hover:text-primary">
+                                    Contact
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">
+                            Fit Academy
+                        </h3>
+
+                        <ul class="mt-4 space-y-3 text-sm text-base-content/60">
+                            <li>
+                                <a
+                                    href="#"
+                                    class="transition hover:text-primary">
+                                    À propos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="{{ path('app_contact') }}"
+                                    class="transition hover:text-primary">
+                                    Contact
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="#"
+                                    class="transition hover:text-primary">
+                                    Newsletter
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Informations
+                        </h3>
+
+                        <ul class="mt-4 space-y-3 text-sm text-base-content/60">
+                            <li>
+                                <a
+                                    href="#"
+                                    class="transition hover:text-primary">
+                                    Mentions légales
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="#"
+                                    class="transition hover:text-primary">
+                                    Confidentialité
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="#"
+                                    class="transition hover:text-primary">
+                                    Cookies
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mt-10 flex flex-col gap-3 border-t border-base-300 pt-2 text-sm text-base-content/50 sm:flex-row sm:items-center sm:justify-between">
+
+                <p>
+                    © {{ "now"|date("Y") }}
+                    <span class="font-medium text-base-content">
+                    Fit Academy
+                </span>
+                    — Tous droits réservés.
+                </p>
+
+                <p class="flex items-center gap-1">
+                    Bruxelles<br>
+                    Centre de formation fitness</p>
+            </div>
+        </div>
+    </footer>
+{% endblock %}

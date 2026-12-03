@@ -1,0 +1,103 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent()}}formations{% endblock %}
+
+{% block body %}
+    {% include "admin/partials/navbar.html.twig" %}
+    <div class="container mx-auto px-4 py-8">
+        {% include 'admin/partials/flash.html.twig' %}
+        <div class="flex justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-3xl font-light">Administration des formations</h1>
+                <p class="text-base-content/60 mt-1">
+                    Gérez vos formations et leur publication.
+                </p>
+            </div>
+            <a href="{{ path('app_admin_newcourse') }}" class="btn btn-primary">
+                {{ ux_icon('material-symbols-light:add', { class: 'w-6 h-6' }) }}Nouvelle formation
+            </a>
+        </div>
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body p-0">
+                    <table class="table table-zebra">
+                        <thead>
+                        <tr>
+                            <th>{{ knp_pagination_sortable(courses, 'Nom ↑↓', 'c.name') }}</th>
+                            <th>{{ knp_pagination_sortable(courses, 'Catégorie ↑↓', 'cat.name') }}</th>
+                            <th>{{ knp_pagination_sortable(courses, 'Prix ↑↓', 'c.price') }}</th>
+                            <th>{{ knp_pagination_sortable(courses, 'Auteur ↑↓', 'u.lastName') }}</th>
+                            <th>{{ knp_pagination_sortable(courses, 'Statut ↑↓', 'c.isPublished') }}</th>
+                            <th>{{ knp_pagination_sortable(courses, 'Date ↑↓', 'c.createdAt') }}</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                            <div class="avatar">
+                                                <div class="rounded-full w-12 h-12">
+                                                    <img src="{{ asset('images/courses/' ~ course.image) }}" alt="{{ course.name }}">
+                                                </div>
+                                            </div>
+                                        <div>
+                                            <div class="font-light">
+                                                {{ course.name|capitalize }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="" class="badge badge-outline">{{ course.category.name }}</a>
+                                </td>
+                                <td class="font-semibold text-primary">
+                                    {{ course.price|number_format(2, ',', ' ') }} €
+                                </td>
+                                <td>
+                                    {{ course.user.firstName }} {{ course.user.lastName }}
+                                </td>
+                                <td>
+                                    {% if course.isPublished %}
+                                    <span class="badge badge-success gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-current"></span>
+                                        Publié
+                                    </span>
+                                    {% else %}
+                                    <span class="badge badge-warning gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-current"></span>
+                                        Brouillon
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="text-sm">
+                                        {{ course.createdAt|date('d/m/Y') }}
+                                    </div>
+                                    <div class="text-xs opacity-50">
+                                        {{ course.createdAt|date('H:i') }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-center gap-2">
+                                        <a href="{{ path('app_course', {slug: course.slug}) }}" class="btn btn-sm btn-ghost" title="Voir">Voir</a>
+                                        <a href="{{ path('app_admin_editcourse', {id: course.id}) }}" class="btn btn-sm btn-info btn-outline">Modifier</a>
+                                        <a href="{{ path('app_admin_courses_delete', {id: course.id}) }}" class="btn btn-sm btn-error btn-outline">Supprimer</a>
+                                        {% if course.isPublished %}
+                                            <a href="{{ path('app_admin_courses_view', {id: course.id}) }}" class="btn btn-warning btn-sm btn-outline">Masquer</a>
+                                        {% else %}
+                                            <a href="{{ path('app_admin_courses_view', {id: course.id}) }}" class="btn btn-warning btn-sm btn-outline">Afficher</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="flex justify-center mt-6">
+                         {{ knp_pagination_render(courses) }}    
+                    </div>
+                </div>
+            </div>
+        </div>
+  {% endblock %}

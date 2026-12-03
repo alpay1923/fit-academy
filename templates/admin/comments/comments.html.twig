@@ -1,0 +1,83 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent()}}commentaires{% endblock %}
+
+{% block body %}
+    {% include "admin/partials/navbar.html.twig" %}
+    <div class="container mx-auto px-4 py-8">
+        {% include 'admin/partials/flash.html.twig' %}
+        <div class="flex justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-3xl font-light">Administration des commentaires</h1>
+                <p class="text-base-content/60 mt-1">
+                    Gérez les commentaires des formations.
+                </p>
+            </div>
+        </div>
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body p-0">
+                    <table class="table table-zebra">
+                        <thead>
+                        <tr>
+                            <th>{{ knp_pagination_sortable(comments, 'Formation ↑↓', 'co.name') }}</th>
+                            <th>{{ knp_pagination_sortable(comments, 'Auteur ↑↓', 'u.lastName') }}</th>
+                            <th>{{ knp_pagination_sortable(comments, 'Note ↑↓', 'c.rating') }}</th>
+                            <th>{{ knp_pagination_sortable(comments, 'Statut ↑↓', 'c.isDisabled') }}</th>
+                            <th>{{ knp_pagination_sortable(comments, 'Date ↑↓', 'c.createdAt') }}</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            {% for comment in comments %}
+                            <tr>
+                                <td>
+                                    <div class="font-light">{{ comment.course.name|capitalize }}</div>
+                                    <div class="text-xs opacity-60 line-clamp-2">{{ comment.content }}</div>
+                                </td>
+                                <td>
+                                    {{ comment.user.firstName }} {{ comment.user.lastName }}
+                                </td>
+                                <td>
+                                    {% for i in 1..5 %}
+                                        {% if i <= comment.rating %}★{% else %}☆{% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td>
+                                    {% if comment.isDisabled %}
+                                    <span class="badge badge-warning gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-current"></span>
+                                        Désactivé
+                                    </span>
+                                    {% else %}
+                                    <span class="badge badge-success gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-current"></span>
+                                        Actif
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="text-sm">
+                                        {{ comment.createdAt|date('d/m/Y') }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-center gap-2">
+                                        <a href="{{ path('app_admin_comments_delete', {id: comment.id}) }}" class="btn btn-sm btn-error btn-outline">Supprimer</a>
+                                        {% if comment.isDisabled %}
+                                            <a href="{{ path('app_admin_comments_view', {id: comment.id}) }}" class="btn btn-warning btn-sm btn-outline">Activer</a>
+                                        {% else %}
+                                            <a href="{{ path('app_admin_comments_view', {id: comment.id}) }}" class="btn btn-warning btn-sm btn-outline">Désactiver</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="flex justify-center mt-6">
+                         {{ knp_pagination_render(comments) }}    
+                    </div>
+                </div>
+            </div>
+        </div>
+  {% endblock %}

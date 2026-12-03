@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}Modifier le profil{% endblock %}
+
+{% block body %}
+<section class="mx-auto max-w-3xl py-12 sm:px-6 lg:px-8">
+    <div class="flex justify-between mb-8">
+        <h2 class="text-3xl font-light tracking-tight sm:text-4xl">Modifier le profil</h2>
+        <a href="{{ path('app_profile') }}" class="btn btn-ghost"><- Retour</a>
+    </div>
+    <div class="register">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary mt-4 w-[20rem]">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

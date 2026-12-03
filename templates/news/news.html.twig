@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}News{% endblock %}
+
+{% block body %}
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl pb-7">Actualités</h2>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        {% for item in news %}
+            <article class="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-base-300 transition hover:-translate-y-1 hover:shadow-xl">
+                <figure class="relative overflow-hidden">
+                    <img
+                        src="{{ asset('images/news/' ~ item.image) }}"
+                        alt="{{ item.name }}"
+                        class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+                </figure>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-sm text-base-content/50">
+                        {{ ux_icon('lucide:calendar', {class: 'h-4 w-4'}) }}
+                        <time datetime="{{ item.createdAt|date('Y-m-d') }}">
+                            {{ item.createdAt|date('d/m/Y') }}
+                        </time>
+                    </div>
+                    <h3 class="mt-3 font-display text-xl font-semibold tracking-tight">
+                        {{ item.name|capitalize }}
+                    </h3>
+                    <p class="mt-3 leading-relaxed text-base-content/70 line-clamp-3">
+                        {{ item.content }}
+                    </p>
+                    <div class="mt-6">
+                        <button class="btn btn-primary btn-sm text-white" onclick="news_modal_{{ item.id }}.showModal()">
+                            Lire plus
+                            {{ ux_icon('lucide:arrow-right', {class: 'h-4 w-4'}) }}
+                        </button>
+                        <dialog id="news_modal_{{ item.id }}" class="modal">
+                            <div class="modal-box max-w-3xl">
+                                <form method="dialog">
+                                    <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+                                </form>
+                                <img
+                                    src="{{ asset('images/news/' ~ item.image) }}"
+                                    alt="{{ item.name }}"
+                                    class="w-full rounded-xl mb-4 max-h-[400px] object-cover">
+                                <h3 class="text-2xl font-bold">{{ item.name }}</h3>
+                                <p class="py-4 whitespace-pre-line">{{ item.content }}</p>
+                                <p class="text-sm text-base-content/50">
+                                    {{ item.createdAt|date('d/m/Y') }}
+                                </p>
+                            </div>
+                            <form method="dialog" class="modal-backdrop">
+                                <button>close</button>
+                            </form>
+                        </dialog>
+                    </div>
+                </div>
+            </article>
+        {% else %}
+            <p class="text-base-content/60 col-span-full">Aucune actualité pour le moment.</p>
+        {% endfor %}
+    </div>
+
+    <div class="mt-8">
+        {{ knp_pagination_render(news) }}
+    </div>
+</section>
+{% endblock %}

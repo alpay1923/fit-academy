@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}Contact{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto bg-base-200 flex-wrap justify-items-center m-5 p-5 rounded-xl">
+    <h1 class="font-display text-3xl font-bold w-full pb-4 text-center">Contact</h1>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} mb-4 w-full max-w-md">
+                <span>{{ message }}</span>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="w-full max-w-md contact">
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            {{ form_row(form.firstName) }}
+            {{ form_row(form.lastName) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.subject) }}
+            {{ form_row(form.message) }}
+            {{ form_row(form.admin) }}
+            <button type="submit" class="btn btn-primary mt-4 w-full text-white">Envoyer</button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

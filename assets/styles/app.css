@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap");
+@import "tailwindcss";
+
+@plugin "daisyui" {
+    themes: dark --default;
+}
+
+@theme {
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root,
+[data-theme="dark"] {
+    --color-base-100: oklch(22% 0.014 48);
+    --color-base-200: oklch(18% 0.014 48);
+    --color-base-300: oklch(28% 0.018 48);
+    --color-base-content: oklch(96% 0.01 75);
+
+    --color-primary: oklch(70% 0.175 48);
+    --color-primary-content: oklch(98% 0.01 75);
+
+    --color-secondary: oklch(30% 0.025 48);
+    --color-secondary-content: oklch(96% 0.01 75);
+
+    --color-accent: oklch(86% 0.11 75);
+    --color-accent-content: oklch(28% 0.05 48);
+
+    --color-neutral: oklch(16% 0.012 48);
+    --color-neutral-content: oklch(92% 0.01 75);
+
+    --color-info: oklch(72% 0.12 230);
+    --color-info-content: oklch(28% 0.05 230);
+    --color-success: oklch(72% 0.14 150);
+    --color-success-content: oklch(28% 0.05 150);
+    --color-warning: oklch(80% 0.14 80);
+    --color-warning-content: oklch(30% 0.06 60);
+    --color-error: oklch(65% 0.18 25);
+    --color-error-content: oklch(98% 0.01 25);
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+}
+
+.admin label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+}
+
+.admin input:not([type="checkbox"]):not([type="submit"]):not([type="hidden"]),
+.admin textarea,
+.admin select {
+    display: block;
+    width: 100%;
+    margin: 0 0 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: oklch(22% 0.014 48);
+    color: oklch(96% 0.01 75);
+    outline: none;
+}
+
+.admin textarea {
+    min-height: 8rem;
+}
+
+.admin input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin-right: 0.8rem;
+    vertical-align: middle;
+}
+
+.admin input[type="file"] {
+    padding: 0.4rem 0;
+    border: none;
+    background: transparent;
+}
+
+.login input {
+    width: 100%;
+    margin: 0.8rem 0;
+    border: 1px solid oklch(70% 0.175 48);
+    outline: none;
+}
+
+.login button {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.register input:not([type="checkbox"]) {
+    width: 100%;
+    margin-bottom: 1rem;
+    border: 1px solid oklch(70% 0.175 48);
+    outline: none;
+}
+
+.contact input,
+.contact textarea,
+.contact select {
+    width: 100%;
+    margin: 0.5rem 0 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid oklch(70% 0.175 48);
+    background-color: oklch(22% 0.014 48);
+    color: oklch(96% 0.01 75);
+    outline: none;
+}
+
+.contact label {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.contact ul {
+    color: oklch(65% 0.18 25);
+    margin: 0.25rem 0 0.5rem;
+    font-size: 0.875rem;
+}

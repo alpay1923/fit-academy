@@ -1,0 +1,80 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent()}}messages{% endblock %}
+
+{% block body %}
+    {% include "admin/partials/navbar.html.twig" %}
+    <div class="container mx-auto px-4 py-8">
+        {% include 'admin/partials/flash.html.twig' %}
+        <div class="flex justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-3xl font-light">Messages de contact</h1>
+                <p class="text-base-content/60 mt-1">
+                    Messages envoyés via le formulaire de contact.
+                </p>
+            </div>
+        </div>
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body p-0">
+                    <table class="table table-zebra">
+                        <thead>
+                        <tr>
+                            <th>{{ knp_pagination_sortable(messages, 'Expéditeur ↑↓', 'm.lastName') }}</th>
+                            <th>{{ knp_pagination_sortable(messages, 'Sujet ↑↓', 'm.subject') }}</th>
+                            <th>{{ knp_pagination_sortable(messages, 'Destinataire ↑↓', 'r.lastName') }}</th>
+                            <th>{{ knp_pagination_sortable(messages, 'Statut ↑↓', 'm.isRead') }}</th>
+                            <th>{{ knp_pagination_sortable(messages, 'Date ↑↓', 'm.createdAt') }}</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            {% for message in messages %}
+                            <tr class="{{ not message.isRead ? 'font-semibold' : '' }}">
+                                <td>
+                                    <div>{{ message.firstName }} {{ message.lastName }}</div>
+                                    <div class="text-xs opacity-60">{{ message.email }}</div>
+                                </td>
+                                <td>
+                                    <div>{{ message.subject }}</div>
+                                    <div class="text-xs opacity-60 line-clamp-2 font-normal">{{ message.message }}</div>
+                                </td>
+                                <td>
+                                    {{ message.recipient.firstName }} {{ message.recipient.lastName }}
+                                </td>
+                                <td>
+                                    {% if message.isRead %}
+                                    <span class="badge badge-success gap-2">Lu</span>
+                                    {% else %}
+                                    <span class="badge badge-warning gap-2">Non lu</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="text-sm">
+                                        {{ message.createdAt|date('d/m/Y H:i') }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-center gap-2">
+                                        {% if message.isRead %}
+                                            <a href="{{ path('app_admin_messages_read', {id: message.id}) }}" class="btn btn-warning btn-sm btn-outline">Non lu</a>
+                                        {% else %}
+                                            <a href="{{ path('app_admin_messages_read', {id: message.id}) }}" class="btn btn-success btn-sm btn-outline">Lu</a>
+                                        {% endif %}
+                                        <a href="{{ path('app_admin_messages_delete', {id: message.id}) }}" class="btn btn-sm btn-error btn-outline">Supprimer</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center opacity-60 py-8">Aucun message pour le moment.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="flex justify-center mt-6">
+                         {{ knp_pagination_render(messages) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+  {% endblock %}
